@@ -28,7 +28,7 @@ test('release packages relocatable CLI/assets; checksum and formula agree; runti
     assert.equal(spawnSync('tar', ['-xzf', join(output, archiveName), '-C', unpack]).status, 0);
     const source = join(unpack, `galicia-${version}`);
     const contents = await readdir(source);
-    assert.deepEqual(contents.sort(), ['LICENSE', 'NOTICE.md', 'README.md', 'behavioural-test', 'breakdown', 'commit', 'e2e-test', 'find-rc', 'package.json', 'rubberduck', 'spec', 'src', 'templates', 'terse', 'unit-test']);
+    assert.deepEqual(contents.sort(), ['LICENSE', 'NOTICE.md', 'README.md', 'behavioural-test', 'breakdown', 'commit', 'e2e-test', 'find-rc', 'layout-shift', 'package.json', 'rubberduck', 'spec', 'src', 'templates', 'terse', 'unit-test']);
     const project = join(temporary, 'project with spaces');
     await mkdir(project);
     const args = ['init', '--agents', 'codex,claude,cursor,grok', '--hooks', '--yes'];
@@ -41,6 +41,10 @@ test('release packages relocatable CLI/assets; checksum and formula agree; runti
     assert.match(setup.stdout, /Galicia ready/);
     assert.match(run(args).stdout, /Already initialised/);
     assert.equal(await readFile(join(project, '.agents/skills/terse/SKILL.md'), 'utf8'), await readFile(resolve('terse/SKILL.md'), 'utf8'));
+    for (const path of ['.agents/skills/layout-shift/SKILL.md', '.claude/skills/layout-shift/SKILL.md']) {
+      assert.equal(await readFile(join(project, path), 'utf8'), await readFile(resolve('layout-shift/SKILL.md'), 'utf8'));
+    }
+    assert.match(await readFile(join(project, '.galicia/prompts/layout-shift.md'), 'utf8'), /# Layout shift/);
     assert.match(await readFile(join(project, '.galicia/prompts/spec.md'), 'utf8'), /# Spec/);
     assert.equal(await readFile(join(project, '.galicia/context-workflow.md'), 'utf8'), await readFile(resolve('templates/context-workflow.md'), 'utf8'));
     assert.equal(run(['check']).status, 0);

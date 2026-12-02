@@ -5,7 +5,7 @@
 
 Agents reread whole docs, repeat checks and ask questions the repo already answers. You pay in tokens, waiting and attention.
 
-Galicia gives coding agents nine concise skills and a map to the context each task needs. Resolve decisions, write specs, split work, find root causes, write tests and land them as small commits. Keep agreed answers and decisions in your repo, ready for the next session.
+Galicia gives coding agents ten concise skills and a map to the context each task needs. Resolve decisions, write specs, split work, find root causes, write tests and land them as small commits. Keep agreed answers and decisions in your repo, ready for the next session.
 
 Spend effort where it earns trust. Preserve evidence, exact contracts and uncertainty. Everything stays project-local, in files you can read and edit. [Read the philosophy](docs/philosophy.md).
 
@@ -18,6 +18,7 @@ Spend effort where it earns trust. Preserve evidence, exact contracts and uncert
 | `find-rc` | Reproduce symptom, minimise, test hypotheses, fix root cause, verify regression. |
 | `unit-test` | Test one file in isolation. Arrange-Act-Assert, collaborators mocked, run until green. |
 | `behavioural-test` | Test one user-facing scope. Mock lowest layer only; real layers above prove data flow. |
+| `layout-shift` | Fix jumping content across pages and flows. Slow network, cache disabled, mobile/desktop and before/after videos. |
 | `e2e-test` | Test critical user journey through running app. Playwright preferred. |
 | `commit` | Split agreed work into small commits. Each behaviour change includes the unit, behavioural, or e2e test that proves it. |
 
