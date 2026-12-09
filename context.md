@@ -1,6 +1,6 @@
 # Galicia context
 
-Resource-conscious engineering tools. Ten concise instruction skills, local Markdown context and lifecycle conventions, project-local setup, read-only spec review. CLI needs Node, no runtime packages. Homebrew manages CLI and Node; skills/context stay project-local. No external tracker, proxy or model calls.
+Resource-conscious engineering tools. Ten concise instruction skills, local Markdown context and lifecycle conventions, project-local setup, read-only spec review. CLI needs Node, no runtime packages. Homebrew manages CLI and Node; skills/context stay project-local. No external tracker or proxy. Optional unattended work invokes the installed Codex CLI explicitly; init/check make no model calls.
 
 | Scope | Context |
 |---|---|
@@ -11,6 +11,8 @@ Resource-conscious engineering tools. Ten concise instruction skills, local Mark
 | Spec review | `src/check-specs.ts`, `src/startup.ts` |
 | Context ownership | [Layout](docs/context-layout.md), [domain language](docs/Language.md) |
 | Resource policy | [Philosophy](docs/philosophy.md), [research](docs/research.md), [measurements](docs/measurements.md) |
+| Unattended work research | [SleepyToken source review and proposed scope](docs/sleepytoken-research.md) |
+| Unattended execution | [Queue, runner and recovery](docs/work.md), [decision](docs/adr/0003-explicit-unattended-work.md) |
 | Decisions | [Local-first MVP](docs/adr/0001-local-first-mvp.md) |
 
 Validate with `pnpm run check` and `pnpm test`. Measurement command: `node scripts/measure.ts --help`. Fixed model comparisons remain unrun; do not claim behavioural equivalence or runtime savings from instruction token counts.

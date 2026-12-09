@@ -36,6 +36,8 @@ test('release packages relocatable CLI/assets; checksum and formula agree; runti
       cwd: project, encoding: 'utf8', env: { ...process.env, GALICIA_NO_UPDATE_CHECK: '1' },
     });
     assert.equal(run(['--version']).stdout.trim(), version);
+    assert.match(run(['work', '--help']).stdout, /galicia work run --for 6h/);
+    assert.match(await readFile(join(source, 'src/work.ts'), 'utf8'), /export async function runWork/);
     const setup = run(args);
     assert.equal(setup.status, 0, setup.stderr);
     assert.match(setup.stdout, /Galicia ready/);

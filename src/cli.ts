@@ -6,11 +6,15 @@ import type { Agent, Skill, Options, Resolution } from './install.ts';
 import { ask, banner, choose, ink } from './terminal.ts';
 import { installedVersion } from './version.ts';
 import { updateNotice } from './update.ts';
+import { workCli } from './work-cli.ts';
 
 const help = `galicia / resource-conscious engineering\n\nNode >=22.18. Skills and context stay project-local.\n\n  galicia init [--project PATH]\n  galicia init --agents codex,claude,cursor,grok --skills terse,rubberduck,spec,breakdown,find-rc,unit-test,behavioural-test,e2e-test,layout-shift,commit --cadence ask --hooks --yes\n  galicia init --agents codex --cadence one --dry-run\n  galicia check [--project PATH]\n  galicia --version\n\n  --agents     codex,claude,cursor,grok\n  --skills     selected skill names; default all\n  --cadence    ask,one,batch; default ask for non-interactive use\n  --hooks      merge project startup hooks; off unless selected\n  --dry-run    preview paths and full contents; no writes\n  --on-conflict keep or take for every owned edit; default interactive keep\n  --yes        apply displayed plan without confirmation\n  --help       show usage\n  --version    show installed version\n\nUnowned files update. Owned edits prompt keep or take. --yes does not choose take. Grok gets pasteable Markdown, no hook.\nSource checkout: node src/cli.ts <command>\nGALICIA_NO_UPDATE_CHECK=1 skips the release lookup. Help/version work offline.\nDownload pinned source: node scripts/download.ts --help\n`;
 
 let notice: Promise<string | null> | undefined;
+const workHelp = '\nUnattended work: galicia work --help\nQueue agreed specs; bounded Codex runs in isolated local worktrees.\n';
 try {
+  if (process.argv[2] === 'work') await workCli(process.argv.slice(3));
+  else {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     project: { type: 'string' }, agents: { type: 'string' }, skills: { type: 'string' }, cadence: { type: 'string' },
     'on-conflict': { type: 'string' },
@@ -18,7 +22,7 @@ try {
   } });
   if (values['on-conflict'] !== undefined && !['keep', 'take'].includes(values['on-conflict'])) throw new Error('Invalid --on-conflict. Use keep or take.');
   if (values.version) console.log(await installedVersion());
-  else if (values.help || !positionals.length) console.log(help);
+  else if (values.help || !positionals.length) console.log(help + workHelp);
   else {
     const [command, ...extra] = positionals;
     if (extra.length) throw new Error(`Unexpected argument: ${extra[0]}`);
@@ -69,6 +73,7 @@ try {
         if (options.agents.includes('grok')) console.log('Grok: paste selected .galicia/prompts/*.md plus relevant context; no filesystem/hook integration assumed.');
       }
     } else throw new Error(`Unknown command: ${command}. Use --help.`);
+  }
   }
 } catch (error) {
   console.error(`Galicia: ${(error as Error).message}`);

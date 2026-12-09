@@ -51,7 +51,7 @@ curl -fsSL https://raw.githubusercontent.com/mrlemoos/galicia/main/scripts/setup
 
 Setup downloads pinned source, opens interactive choices, previews project changes, then removes temporary files. No clone, npm install or global installation. Command executes remote code. Bootstrap follows `main`; downloaded installer pins commit `050d4835a5e0032230f6a358567771ea3ec4e73d`.
 
-From an existing checkout, use `node src/cli.ts init --project /absolute/path/to/project`. Runtime has no dependencies or build step. Git required only for Codex startup hooks and the optional Git downloader.
+From an existing checkout, use `node src/cli.ts init --project /absolute/path/to/project`. Runtime has no dependencies or build step. Git is required for Codex startup hooks, the optional Git downloader and unattended work.
 
 Arrow keys move, space selects, enter continues. Setup chooses agents, skills, grilling cadence and optional hooks, then previews files. `NO_COLOR=1` uses plain numbered prompts. Existing context stays authoritative. Edited generated files cause a conflict; installer writes nothing until conflicts resolved. Repeat identical setup makes no changes.
 
@@ -126,6 +126,19 @@ Development dependencies provide TypeScript checking and `cl100k_base` / `o200k_
 Native distribution: [scriptc coverage and native validation](docs/scriptc-coverage.md). Node remains required.
 
 Research: [tool-output filtering, context pruning and proxies](docs/research.md). Attribution: [NOTICE.md](NOTICE.md).
+
+## Unattended work
+
+Explicitly queue an agreed, committed spec or ticket. Run Codex in a separate local worktree with a deadline, preserve partial edits and review the result. Requires Git, macOS/Linux and a compatible authenticated Codex CLI. Init/check remain independent of model execution.
+
+```sh
+galicia work add --spec docs/specs/my-task.md
+galicia work run --for 6h --dry-run
+galicia work run --for 6h
+galicia work report
+```
+
+Incomplete tasks require explicit resume, with at most three attempts. No automatic discovery, retry, commit or publishing. Reported checks are agent claims until reviewed. [Requirements, sandbox limits and recovery](docs/work.md). [SleepyToken research](docs/sleepytoken-research.md).
 
 ## Workspace development
 
