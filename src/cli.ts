@@ -8,12 +8,14 @@ import { installedVersion } from './version.ts';
 import { updateNotice } from './update.ts';
 import { workCli } from './work-cli.ts';
 
-const help = `galicia / resource-conscious engineering\n\nNode >=22.18. Skills and context stay project-local.\n\n  galicia init [--project PATH]\n  galicia init --agents codex,claude,cursor,grok --skills terse,rubberduck,spec,breakdown,find-rc,unit-test,behavioural-test,e2e-test,layout-shift,commit --cadence ask --hooks --yes\n  galicia init --agents codex --cadence one --dry-run\n  galicia check [--project PATH]\n  galicia --version\n\n  --agents     codex,claude,cursor,grok\n  --skills     selected skill names; default all\n  --cadence    ask,one,batch; default ask for non-interactive use\n  --hooks      merge project startup hooks; off unless selected\n  --dry-run    preview paths and full contents; no writes\n  --on-conflict keep or take for every owned edit; default interactive keep\n  --yes        apply displayed plan without confirmation\n  --help       show usage\n  --version    show installed version\n\nUnowned files update. Owned edits prompt keep or take. --yes does not choose take. Grok gets pasteable Markdown, no hook.\nSource checkout: node src/cli.ts <command>\nGALICIA_NO_UPDATE_CHECK=1 skips the release lookup. Help/version work offline.\nDownload pinned source: node scripts/download.ts --help\n`;
+const help = `galicia / resource-conscious engineering\n\nNode >=22.18. Skills and context stay project-local.\n\n  galicia init [--project PATH]\n  galicia init --agents codex,claude,cursor,grok --skills terse,rubberduck,spec,breakdown,find-rc,unit-test,behavioural-test,e2e-test,layout-shift,commit --cadence ask --hooks --yes\n  galicia init --agents codex --cadence one --dry-run\n  galicia check [--project PATH]\n  galicia status [--project PATH] [--json] [--github | --demo]\n  galicia migrate [--project PATH] [--json] [--apply PREVIEW_TOKEN]\n  galicia --version\n\n  --agents     codex,claude,cursor,grok\n  --skills     selected skill names; default all\n  --cadence    ask,one,batch; default ask for non-interactive use\n  --hooks      merge project startup hooks; off unless selected\n  --dry-run    preview paths and full contents; no writes\n  --on-conflict keep or take for every owned edit; default interactive keep\n  --yes        apply displayed plan without confirmation\n  --help       show usage\n  --version    show installed version\n\nUnowned files update. Owned edits prompt keep or take. --yes does not choose take. Grok gets pasteable Markdown, no hook.\nSource checkout: node src/cli.ts <command>\nGALICIA_NO_UPDATE_CHECK=1 skips the release lookup. Help/version work offline.\nDownload pinned source: node scripts/download.ts --help\n`;
 
 let notice: Promise<string | null> | undefined;
 const workHelp = '\nUnattended work: galicia work --help\nQueue agreed specs; bounded Codex runs in isolated local worktrees.\n';
 try {
   if (process.argv[2] === 'work') await workCli(process.argv.slice(3));
+  else if (process.argv[2] === 'status') await (await import('./status.ts')).statusCli(process.argv.slice(3));
+  else if (process.argv[2] === 'migrate') await (await import('./migrate.ts')).migrateCli(process.argv.slice(3));
   else {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     project: { type: 'string' }, agents: { type: 'string' }, skills: { type: 'string' }, cadence: { type: 'string' },
@@ -33,7 +35,9 @@ try {
       console.log(scanSummary(result) || `No metadata flags in ${result.inspected} inspected specs. Semantic implementation review not performed.`);
     } else if (command === 'init') {
       banner();
-      console.log(`Project: ${project}\nSelections preview files before anything is written.\n`);
+      console.log(`Project: ${project}\nSelections preview files before anything is written.`);
+      const target = project === process.cwd() ? '' : ` --project '${project.replaceAll("'", "'\\''")}'`;
+      console.log(`Coming from another workflow? Preview imports with galicia migrate${target}.\n`);
       const selectedAgents = values.agents?.split(',') ?? (process.stdin.isTTY && !values.yes ? await choose('01 / Agent targets. Select where skills are installed.', agents, ['codex']) : ['codex']);
       const selectedSkills = values.skills?.split(',') ?? (process.stdin.isTTY && !values.yes ? await choose('02 / Skills', skills, [...skills]) : [...skills]);
       const cadence = values.cadence ?? (process.stdin.isTTY && !values.yes ? (await choose('03 / Questions. ask: decide each time; one: one at a time; batch: grouped.', ['ask', 'one', 'batch'], ['ask'], false))[0] : 'ask');
@@ -64,13 +68,16 @@ try {
       const kept = changes.filter(c => c.state === 'keep').length;
       console.log(`\n${count} files to write; ${kept} kept; ${values['dry-run'] ? conflicts.length + ' conflicts to resolve' : 'ready for confirmation'}.`);
       if (values['dry-run']) console.log(`\nPreview only. ${count} proposed changes; nothing written.`);
-      else if (!count) console.log(`\n${ink.green('Already initialised.')} No changes.`);
       else {
-        if (!values.yes && !/^y(es)?$/i.test(await ask(`Apply ${count} changes?`, 'no'))) throw new Error('Cancelled. Nothing written.');
-        await applyPlan(root, changes);
-        console.log(`\n${ink.green('Galicia ready.')} ${count} files written.\nRead context.md. Restart selected agents to discover skills.\nManual review: node .galicia/check.ts\n`);
-        if (hooks) console.log('Hooks configured from documented schemas. Trust/review in agent required; runtime delivery not verified by installer. Codex hook path requires Git.');
-        if (options.agents.includes('grok')) console.log('Grok: paste selected .galicia/prompts/*.md plus relevant context; no filesystem/hook integration assumed.');
+        if (!count) console.log(`\n${ink.green('Already initialised.')} No changes.`);
+        else {
+          if (!values.yes && !/^y(es)?$/i.test(await ask(`Apply ${count} changes?`, 'no'))) throw new Error('Cancelled. Nothing written.');
+          await applyPlan(root, changes);
+          console.log(`\n${ink.green('Galicia ready.')} ${count} files written.\nRestart selected agents to discover skills.`);
+          if (hooks) console.log('Hooks configured from documented schemas. Trust/review in agent required; runtime delivery not verified by installer. Codex hook path requires Git.');
+          if (options.agents.includes('grok')) console.log('Grok: paste selected .galicia/prompts/*.md plus relevant context; no filesystem/hook integration assumed.');
+        }
+        console.log(`\n${ink.blue('Start here')}\n  New context     Read context.md and follow .galicia/context-workflow.md.\n  Import work     galicia migrate${target}\n  Review work     galicia status${target}\n  Check specs     node .galicia/check.ts (from the target project)\n\nMigration previews changes. Status shows blockers, runs and release evidence.\nUse the installed CLI or replace galicia with node src/cli.ts from a Galicia checkout.\n`);
       }
     } else throw new Error(`Unknown command: ${command}. Use --help.`);
   }

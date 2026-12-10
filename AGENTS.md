@@ -16,6 +16,8 @@ Homebrew packaging: `node scripts/release.ts --tag v0.1.0 --output .scratch/rele
 
 Unattended work: `node src/cli.ts work --help`. Requires Node >=22.18, Git, macOS/Linux and a compatible authenticated Codex CLI for execution. Queue/runtime records stay ignored under `.scratch/galicia-work/`; contracts, recovery and checks are in [docs/work.md](docs/work.md). Deterministic runner checks: `node --test tests/work.test.ts`. Live provider behaviour requires separate evidence.
 
+Delivery and migration commands require Node >=22.18. Run `node src/cli.ts status --help` and `node src/cli.ts migrate --help`. Optional GitHub evidence requires authenticated `gh`. See [operations](docs/ops/README.md) and [migration](docs/migration.md).
+
 ## Coding style and naming conventions
 
 Write code in TypeScript. Use British spelling in documentation and user-facing text. Use two spaces for indentation in new TypeScript files, and follow any formatter configuration introduced later.

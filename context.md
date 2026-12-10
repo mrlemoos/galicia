@@ -13,6 +13,8 @@ Resource-conscious engineering tools. Ten concise instruction skills, local Mark
 | Resource policy | [Philosophy](docs/philosophy.md), [research](docs/research.md), [measurements](docs/measurements.md) |
 | Unattended work research | [SleepyToken source review and proposed scope](docs/sleepytoken-research.md) |
 | Unattended execution | [Queue, runner and recovery](docs/work.md), [decision](docs/adr/0003-explicit-unattended-work.md) |
+| Delivery and operations | [Runbooks](docs/ops/README.md), `galicia status` |
+| Workflow migration | [Import guide](docs/migration.md), `galicia migrate` |
 | Decisions | [Local-first MVP](docs/adr/0001-local-first-mvp.md) |
 
 Validate with `pnpm run check` and `pnpm test`. Measurement command: `node scripts/measure.ts --help`. Fixed model comparisons remain unrun; do not claim behavioural equivalence or runtime savings from instruction token counts.

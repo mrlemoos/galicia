@@ -127,6 +127,25 @@ Native distribution: [scriptc coverage and native validation](docs/scriptc-cover
 
 Research: [tool-output filtering, context pruning and proxies](docs/research.md). Attribution: [NOTICE.md](NOTICE.md).
 
+## Delivery and operations
+
+```sh
+galicia status --demo
+galicia status
+galicia status --github
+```
+
+See specs, blockers, runner handovers and release evidence in one terminal view. GitHub evidence is opt-in and uses an authenticated `gh`. The [operations guide](docs/ops/README.md) includes release and incident records.
+
+## Bring an existing workflow
+
+```sh
+galicia migrate --project /path/to/project
+galicia migrate --project /path/to/project --apply PREVIEW_TOKEN
+```
+
+Preview how Superpowers, Matt Pocock skills and OpenSpec records map to Galicia. Review the proposed drafts and blocked tickets before applying. The [migration guide](docs/migration.md) covers supported layouts and context review.
+
 ## Unattended work
 
 Explicitly queue an agreed, committed spec or ticket. Run Codex in a separate local worktree with a deadline, preserve partial edits and review the result. Requires Git, macOS/Linux and a compatible authenticated Codex CLI. Init/check remain independent of model execution.
