@@ -161,7 +161,7 @@ Incomplete tasks require explicit resume, with at most three attempts. No automa
 
 ## Workspace development
 
-Requires Node 22.23.4+ and pnpm 12.10.1. Root package contains the installer, checker and skills. `website/` contains the Astro marketing site.
+Requires Node 22.23.4+ and pnpm 12.28.0. Root package contains the installer, checker and skills. `website/` contains the Astro marketing site.
 
 ```sh
 pnpm install --frozen-lockfile

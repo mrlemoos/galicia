@@ -2,7 +2,7 @@
 
 Astro marketing site. pnpm workspace package `@galicia/website`. System typography, existing Galicia artwork, accessible skill tabs and clipboard installation command. Static output; no account, analytics or backend.
 
-Requires Node 22.23.4+ and pnpm 12.10.1. From repository root:
+Requires Node 22.23.4+ and pnpm 12.28.0. From repository root:
 
 ```sh
 pnpm install --frozen-lockfile
