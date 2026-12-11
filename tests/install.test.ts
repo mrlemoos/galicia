@@ -57,6 +57,9 @@ test('context workflow reaches every target and protects edited workflow on upgr
   const workflow = await readFile(join(sourceRoot, 'templates/context-workflow.md'), 'utf8');
   assert.equal(await readFile(join(root, '.galicia/context-workflow.md'), 'utf8'), workflow);
   const guidance = await readFile(join(root, 'AGENTS.md'), 'utf8');
+  assert.match(guidance, /Decision lookup: follow Retrieve in \.galicia\/context-workflow\.md/);
+  assert.match(guidance, /Use terse file prose/);
+  assert.match(workflow, /^## Retrieve$/m);
   assert.match(guidance, /Explicit context bootstrap: read \.galicia\/context-workflow\.md when requested/);
   assert.match(await readFile(join(root, 'CLAUDE.md'), 'utf8'), /@AGENTS.md/);
   for (const path of ['.agents/skills/spec/SKILL.md', '.claude/skills/spec/SKILL.md', '.galicia/prompts/spec.md']) {

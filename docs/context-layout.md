@@ -20,6 +20,10 @@ After installation, ask the agent: `Bootstrap project context using .galicia/con
 
 Capture settled consequential rationale in existing ADRs during work. Preserve source evidence, uncertainty and supersession history. Skip temporary progress and details recoverable from code. Follow the [workflow](../templates/context-workflow.md) for bootstrap, capture and reversal conditions.
 
+## Retrieve decisions
+
+Follow [Retrieve](../templates/context-workflow.md#retrieve) for decision questions. Read relevant sections, resolve supersession and cite the controlling record. Use the [paired evaluation](../eval/context-retrieval.md) to compare section reads with whole-file reads.
+
 ## Large repository
 
 ```text

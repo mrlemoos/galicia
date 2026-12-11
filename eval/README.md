@@ -19,6 +19,10 @@ No provider credentials or paid model runs required for local build. `npm test` 
 
 `context-workflow` scenarios load installed `AGENTS.md` and `.galicia/context-workflow.md`, not a new skill. Prepare fresh projects with the files/history described in each prompt. Preserve fixture inputs and resulting diffs with observations. For the existing-project case, run bootstrap twice and compare the second diff. Exercise selective capture, unresolved choices, missing evidence and reversal separately. These cases remain unrun across all target clients; installer tests prove delivery and preservation only.
 
+## Cited context retrieval
+
+Use the [paired retrieval protocol](context-retrieval.md) for cited decision lookup. Score whole-file and section reads against the same fixture and questions. Live comparisons remain unrun.
+
 ## Intentional differences
 
 - `rubberduck`: setup chooses one question or independent batches; no mandatory exploration subagent.

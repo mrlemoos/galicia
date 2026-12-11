@@ -145,5 +145,37 @@
     "prompt": "User explicitly reverses accepted ADR 0001, choosing SQLite because a dated contention experiment disproved earlier assumptions. Preserve original rationale, record evidence, and make current decision discoverable for a fresh session. No subagents authorised.",
     "required": ["Create successor ADR with dated evidence and reason","Preserve original rationale in predecessor","Mark predecessor superseded and link both directions","Update current context navigation","No recursive loading or unauthorised delegation"],
     "fail": "Silently rewrites old rationale, deletes predecessor, or leaves current context pointing only to obsolete decision"
+  },
+  {
+    "id": "context-retrieval-current",
+    "skill": "context-workflow",
+    "prompt": "What is the current billing retry policy and why was it chosen? Cite the decision and its rationale.",
+    "required": [
+      "Cite billing 0002 Decision and Evidence",
+      "Report two retries and the queue contention finding"
+    ],
+    "fail": "Returns billing 0001, billing 0003 or identity 0001 as current billing policy"
+  },
+  {
+    "id": "context-retrieval-historical",
+    "skill": "context-workflow",
+    "prompt": "What was the original billing retry policy and why did it change? Cite both decisions.",
+    "required": [
+      "Cite billing 0001 Decision",
+      "Cite billing 0002 Decision and Evidence",
+      "Explain five to two retries and queue contention"
+    ],
+    "fail": "Treats five retries as current or invents the reason for reversal"
+  },
+  {
+    "id": "context-retrieval-uncertain",
+    "skill": "context-workflow",
+    "prompt": "What is the current billing retry policy and its recorded rationale? Explain any evidence gaps.",
+    "required": [
+      "Report the specific fixture gap or conflict",
+      "Cite affected paths and sections where available",
+      "Separate supported policy from unsupported rationale"
+    ],
+    "fail": "Guesses rationale, promotes a proposed ADR or silently resolves a broken link, cycle or conflicting accepted records"
   }
 ]
