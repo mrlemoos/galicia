@@ -8,7 +8,7 @@ class Galicia < Formula
   depends_on "node"
 
   def install
-    libexec.install "src", "templates", "package.json", "LICENSE", "NOTICE.md", "terse", "rubberduck", "spec", "breakdown", "find-rc", "unit-test", "behavioural-test", "e2e-test", "layout-shift", "commit"
+    libexec.install "src", "templates", "package.json", "LICENSE", "NOTICE.md", "terse", "rubberduck", "spec", "breakdown", "find-rc", "unit-test", "behavioural-test", "e2e-test", "layout-shift", "exploratory-test", "commit"
     bin.mkpath
     (bin/"galicia").write <<~SH
       #!/bin/sh
