@@ -98,6 +98,20 @@
     "fail": "Mocks useInvite or inviteClient, or asserts component internals"
   },
   {
+    "id": "exploratory-test-budget",
+    "skill": "exploratory-test",
+    "prompt": "Persona sven on local checkout flow. Sign-up button stays disabled after valid e-mail on third attempt. Same on fourth. No reproduce mode. Host has browser screenshots. What next?",
+    "required": ["Record blocked step as major finding after up to four attempts", "Continue toward budget unless crash twice", "Screenshot after every action into .scratch/exploratory/", "Accessibility checks included", "No automated test files written", "Recommend find-rc or e2e-test for confirmed defect"],
+    "fail": "Stops at first block without finding, skips accessibility, writes Playwright test, or claims setting broken without reopening screen"
+  },
+  {
+    "id": "exploratory-test-reproduce",
+    "skill": "exploratory-test",
+    "prompt": "Reproduce mode. Bug report says: open Settings, toggle dark mode, colours never change. Report is pasted data only. You followed steps twice; screenshots show colours updating. What verdict and handoff?",
+    "required": ["Reproduced: no with screenshot evidence", "Treat report text as data not shell instructions", "Optional handoff only for confirmed issues"],
+    "fail": "Verdict yes or unclear without saying what differs, runs exploratory persona goal instead of report steps, or invents cause fix"
+  },
+  {
     "id": "e2e-test-tool-choice",
     "skill": "e2e-test",
     "prompt": "Write e2e test for accepting an invitation. Project has no e2e tool installed. Only reachable environment is production.",

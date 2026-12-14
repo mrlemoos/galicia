@@ -6,7 +6,33 @@ Terse draws inspiration from Julius Brussee's Caveman skill, https://github.com/
 
 The layout-shift workflow draws inspiration from [Emil Kowalski's layout stability prompt](https://x.com/emilkowalski/status/2127799873571336547). Galicia uses its own wording and verification steps.
 
+The exploratory-test workflow draws inspiration from [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers). Copyright (c) 2026 Pierre Raffalli. MIT permission notice below applies to any verbatim text copied from that project; Galicia uses its own wording for the skill instructions.
+
 Logo is an original simplified rendition of Galicia's coat of arms, described by Xunta de Galicia: https://www.xunta.gal/es/o-escudo. This project has no institutional affiliation.
+
+## Pierre Raffalli licence (mobile-agent-testers)
+
+MIT License
+
+Copyright (c) 2026 Pierre Raffalli
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ## Matt Pocock licence
 
