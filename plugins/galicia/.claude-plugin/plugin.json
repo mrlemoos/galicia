@@ -9,6 +9,5 @@
   "homepage": "https://github.com/mrlemoos/galicia",
   "repository": "https://github.com/mrlemoos/galicia",
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png",
   "keywords": ["skills", "specs", "testing", "debugging", "commits", "context"]
 }
