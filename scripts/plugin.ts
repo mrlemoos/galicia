@@ -30,7 +30,7 @@ export async function expectedFiles(): Promise<Map<string, Buffer>> {
   const files = new Map<string, Buffer>();
   for (const skill of skills) files.set(`skills/${skill}/SKILL.md`, await readFile(join(root, skill, 'SKILL.md')));
   files.set('LICENSE', await readFile(join(root, 'LICENSE')));
-  files.set('.claude-plugin/icon.png', stripPngMetadata(await readFile(join(root, 'assets/galicia.png'))));
+  files.set('.claude-plugin/icon.png', stripPngMetadata(await readFile(join(root, 'assets/galicia-512.png'))));
   return files;
 }
 

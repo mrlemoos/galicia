@@ -1,9 +1,9 @@
 {
   "name": "galicia",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Ten concise engineering skills: resolve decisions, write specs, split work into tickets, find root causes, write unit, behavioural and e2e tests, fix layout shifts and land small tested commits. Local Markdown only.",
   "author": {
-    "name": "Leonardo Lemos",
+    "name": "Galicia contributors",
     "url": "https://github.com/mrlemoos/galicia"
   },
   "homepage": "https://github.com/mrlemoos/galicia",
