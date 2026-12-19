@@ -30,7 +30,7 @@ Claude Code plugin, skills only:
 /plugin install galicia --marketplace mrlemoos/galicia
 ```
 
-Skills load namespaced, e.g. `/galicia:spec`. Plugin adds a session-start hook that scans the project's specs for review candidates; it stays silent when the project already has a Galicia startup hook. Hook needs **Node 22.18+** on `PATH`. Plugin installs no context files; run `galicia init` for `context.md`, ADR/spec templates and project-local hooks.
+Skills load namespaced, e.g. `/galicia:spec`. Plugin ships skills only: no hooks, scripts or context files. Run `galicia init` for `context.md`, ADR/spec templates and the optional spec-review startup hook.
 
 CLI with project context, Homebrew, macOS or Linux:
 

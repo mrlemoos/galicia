@@ -53,7 +53,7 @@ Generated outputs stay ignored under `.scratch/`. Release workflow copies the pu
 
 Requires Git checkout of `mrlemoos/galicia`, GitHub Actions enabled and workflow token allowed to push `Formula/galicia.rb` to `main`. Protected branches need an appropriate bot permission or a reviewed manual formula commit. Package version must still match the tag on `main` when publishing.
 
-1. Update root `package.json` to a new stable semver version, e.g. `0.1.1`. Set the same `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`; `tests/plugin.test.ts` fails on mismatch.
+1. Update root `package.json` to a new stable semver version, e.g. `0.1.1`. Set the same `version` in `plugins/galicia/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`; `tests/plugin.test.ts` fails on mismatch.
 2. Run `pnpm install --frozen-lockfile`, `pnpm run check`, `pnpm test`.
 3. Commit and push to `main`. Workflow derives tag `v0.1.1` from `package.json`. No manual tag or dispatch required.
 4. Published versions skip. New versions must exceed previous stable releases. Invalid versions and unfinished drafts fail before packaging. GitHub API failures fail the job.

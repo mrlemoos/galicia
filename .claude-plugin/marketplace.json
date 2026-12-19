@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "galicia",
-      "source": "./",
+      "source": "./plugins/galicia",
       "description": "Ten concise engineering skills for specs, tickets, root causes, tests and small tested commits.",
       "version": "0.3.0"
     }
