@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { sourceRoot } from '../src/install.ts';
@@ -37,4 +38,13 @@ test('plugin icon strips metadata chunks, keeps image data, rejects non-PNG', as
   assert.throws(() => stripPngMetadata(Buffer.concat([sig, ihdr.subarray(0, 10)])), /Truncated/);
   const shipped = await readFile(join(sourceRoot, 'plugins/galicia/.claude-plugin/icon.png'));
   assert.doesNotMatch(shipped.toString('latin1'), /curl|c2pa/);
+});
+
+test('plugin name, author and icon match the live directory version', async () => {
+  // Directory policy refuses updates that change these. Update only after an accepted appeal.
+  const plugin = await json('plugins/galicia/.claude-plugin/plugin.json');
+  assert.equal(plugin.name, 'galicia');
+  assert.deepEqual(plugin.author, { name: 'Galicia contributors', url: 'https://github.com/mrlemoos/galicia' });
+  const icon = await readFile(join(sourceRoot, 'plugins/galicia/.claude-plugin/icon.png'));
+  assert.equal(createHash('sha256').update(icon).digest('hex'), '6cae61970eb06309407aae83c4e633c5a74aaf1215f3e44bc54f80140c542884');
 });
