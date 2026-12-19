@@ -8,11 +8,29 @@ import { skills } from '../src/install.ts';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const pluginRoot = join(root, 'plugins/galicia');
 
+// Directory scanner reads printable bytes in images. Embedded metadata (e.g. C2PA provenance) can
+// match shell patterns, so the plugin icon keeps only image and colour chunks.
+const keptChunks = new Set(['IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'gAMA', 'cHRM', 'sRGB', 'iCCP', 'sBIT', 'pHYs']);
+export function stripPngMetadata(png: Buffer): Buffer {
+  const signature = png.subarray(0, 8);
+  if (!signature.equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) throw new Error('Icon is not a PNG.');
+  const parts = [signature];
+  for (let offset = 8; offset < png.length;) {
+    if (offset + 12 > png.length) throw new Error('Truncated PNG chunk.');
+    const length = png.readUInt32BE(offset);
+    const end = offset + 12 + length;
+    if (end > png.length) throw new Error('Truncated PNG chunk.');
+    if (keptChunks.has(png.toString('latin1', offset + 4, offset + 8))) parts.push(png.subarray(offset, end));
+    offset = end;
+  }
+  return Buffer.concat(parts);
+}
+
 export async function expectedFiles(): Promise<Map<string, Buffer>> {
   const files = new Map<string, Buffer>();
   for (const skill of skills) files.set(`skills/${skill}/SKILL.md`, await readFile(join(root, skill, 'SKILL.md')));
   files.set('LICENSE', await readFile(join(root, 'LICENSE')));
-  files.set('.claude-plugin/icon.png', await readFile(join(root, 'assets/galicia.png')));
+  files.set('.claude-plugin/icon.png', stripPngMetadata(await readFile(join(root, 'assets/galicia.png'))));
   return files;
 }
 
