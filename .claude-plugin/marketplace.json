@@ -1,0 +1,16 @@
+{
+  "name": "galicia",
+  "description": "Galicia engineering skills for Claude Code.",
+  "owner": {
+    "name": "Galicia contributors",
+    "url": "https://github.com/mrlemoos/galicia"
+  },
+  "plugins": [
+    {
+      "name": "galicia",
+      "source": "./",
+      "description": "Ten concise engineering skills for specs, tickets, root causes, tests and small tested commits.",
+      "version": "0.3.0"
+    }
+  ]
+}

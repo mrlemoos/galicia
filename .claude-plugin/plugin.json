@@ -1,0 +1,37 @@
+{
+  "name": "galicia",
+  "version": "0.3.0",
+  "description": "Ten concise engineering skills: resolve decisions, write specs, split work into tickets, find root causes, write unit, behavioural and e2e tests, fix layout shifts and land small tested commits. Local Markdown only.",
+  "author": {
+    "name": "Galicia contributors",
+    "url": "https://github.com/mrlemoos/galicia"
+  },
+  "homepage": "https://github.com/mrlemoos/galicia",
+  "repository": "https://github.com/mrlemoos/galicia",
+  "license": "MIT",
+  "icon": "./assets/galicia.png",
+  "keywords": [
+    "skills",
+    "specs",
+    "testing",
+    "debugging",
+    "commits",
+    "context"
+  ],
+  "skills": [
+    "./terse",
+    "./rubberduck",
+    "./spec",
+    "./breakdown",
+    "./find-rc",
+    "./unit-test",
+    "./behavioural-test",
+    "./e2e-test",
+    "./layout-shift",
+    "./commit"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "network": {
+    "hosts": []
+  }
+}

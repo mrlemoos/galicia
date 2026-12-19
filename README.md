@@ -24,7 +24,15 @@ Spend effort where it earns trust. Preserve evidence, exact contracts and uncert
 
 ## Install
 
-Homebrew, macOS or Linux:
+Claude Code plugin, skills only:
+
+```text
+/plugin install galicia --marketplace mrlemoos/galicia
+```
+
+Skills load namespaced, e.g. `/galicia:spec`. Plugin adds a session-start hook that scans the project's specs for review candidates; it stays silent when the project already has a Galicia startup hook. Hook needs **Node 22.18+** on `PATH`. Plugin installs no context files; run `galicia init` for `context.md`, ADR/spec templates and project-local hooks.
+
+CLI with project context, Homebrew, macOS or Linux:
 
 ```sh
 brew tap mrlemoos/galicia https://github.com/mrlemoos/galicia
