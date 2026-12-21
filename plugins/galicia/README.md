@@ -1,6 +1,6 @@
 # Galicia for Claude Code
 
-Ten concise engineering skills. Resolve decisions, write specs, split work, find root causes, write tests and land them as small commits. Everything stays in your repository as local Markdown.
+Eleven concise engineering skills. Resolve decisions, write specs, split work, find root causes, write tests and land them as small commits. Everything stays in your repository as local Markdown.
 
 ## Install
 
@@ -13,6 +13,7 @@ Skills load with the `galicia:` prefix, for example `/galicia:spec`.
 | Skill | Job |
 |---|---|
 | `terse` | Compress chat until told to stop. |
+| `memo` | Write a pre-build memo through six focused questions. |
 | `rubberduck` | Resolve design decisions through a focused interview. |
 | `spec` | Write a local change specification. |
 | `breakdown` | Split agreed work into independently verifiable tickets. |

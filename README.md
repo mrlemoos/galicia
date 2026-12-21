@@ -5,13 +5,14 @@
 
 Agents reread whole docs, repeat checks and ask questions the repo already answers. You pay in tokens, waiting and attention.
 
-Galicia gives coding agents ten concise skills and a map to the context each task needs. Resolve decisions, write specs, split work, find root causes, write tests and land them as small commits. Keep agreed answers and decisions in your repo, ready for the next session.
+Galicia gives coding agents eleven concise skills and a map to the context each task needs. Resolve decisions, write specs, split work, find root causes, write tests and land them as small commits. Keep agreed answers and decisions in your repo, ready for the next session.
 
 Spend effort where it earns trust. Preserve evidence, exact contracts and uncertainty. Everything stays project-local, in files you can read and edit. [Read the philosophy](docs/philosophy.md).
 
 | Skill | Job |
 |---|---|
 | `terse` | Compress chat until stop. Default ultra. No hidden-reasoning savings claim. |
+| `memo` | Scope an idea through six questions. Require a real user, testable outcome and smallest version. |
 | `rubberduck` | Resolve design decisions. Pick one-question or independent-batch cadence at setup. |
 | `spec` | Write local change specification; recommend `breakdown` for larger work. |
 | `breakdown` | Produce approved vertical tickets with explicit blockers. |
