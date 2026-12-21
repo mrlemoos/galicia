@@ -1,6 +1,6 @@
 # Galicia for Claude Code
 
-Ten concise engineering skills. Resolve decisions, write specs, split work, find root causes, write tests and land them as small commits. Everything stays in your repository as local Markdown.
+Eleven concise engineering skills. Resolve decisions, write specs, split work, find root causes, write tests, explore the app as user personas and land them as small commits. Everything stays in your repository as local Markdown.
 
 ## Install
 
@@ -21,6 +21,7 @@ Skills load with the `galicia:` prefix, for example `/galicia:spec`.
 | `behavioural-test` | Test one user-facing scope, mocking only the lowest layer. |
 | `e2e-test` | Test a critical user journey through the running app. |
 | `layout-shift` | Find and fix layout shifts across pages and flows. |
+| `exploratory-test` | Explore the running app as personas; report issues with screenshots. No scripted tests. |
 | `commit` | Split agreed work into small commits, each proven by a test. |
 
 Some skills read `context.md`, `docs/adr/` and `docs/specs/` when present. The Galicia CLI can create these files and an optional spec-review startup hook; see the [project repository](https://github.com/mrlemoos/galicia) for its install guide.
