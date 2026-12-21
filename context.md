@@ -1,6 +1,6 @@
 # Galicia context
 
-Resource-conscious engineering tools. Eleven concise instruction skills, local Markdown context and lifecycle conventions, project-local setup, read-only spec review. CLI needs Node, no runtime packages. Homebrew manages CLI and Node; skills/context stay project-local. No external tracker or proxy. Optional unattended work invokes the installed Codex CLI explicitly; init/check make no model calls.
+Resource-conscious engineering tools. Twelve concise instruction skills, local Markdown context and lifecycle conventions, project-local setup, read-only spec review. CLI needs Node, no runtime packages. Homebrew manages CLI and Node; skills/context stay project-local. No external tracker or proxy. Optional unattended work invokes the installed Codex CLI explicitly; init/check make no model calls.
 
 | Scope | Context |
 |---|---|

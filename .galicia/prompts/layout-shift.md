@@ -10,3 +10,16 @@ Workflow inspired by [Emil Kowalski](https://x.com/emilkowalski/status/212779987
 5. Trace each shift to source. Reserve image/media space with dimensions or aspect ratio. Give async regions stable space based on real content. Match skeleton geometry to final content at each breakpoint. Match fallback font metrics or adjust font loading. Use tabular numbers for changing digits; reserve width when digit count or labels change. Keep control geometry stable across pending/error states. Choose fix from observed cause; avoid arbitrary delays, hiding content, clipping or fixed heights that break wrapping, zoom or localisation.
 6. Rerun exact reproduction with same data, network, cache and viewport. Record after video for every fix, covering same interval and interactions as before. Inspect movement and performance entries again. Confirm fix at both widths; check longer content and neighbouring flow for overflow or regressions. Run relevant project checks. Report unresolved movement honestly; no zero-shift claim from CLS alone.
 7. Deliver route/state and flow coverage, settings, skipped checks and reasons. For each fix list cause, changed files, why fix works, verification result and linked before/after videos labelled by issue and viewport. Keep recordings in project's ignored artifact directory, Galicia uses `.scratch/layout-shift/`. Never commit recordings containing private data. Missing videos mean evidence incomplete; say so.
+
+## Optional condition matrix (opt in)
+
+Default layout-shift runs stay slow-network, cache-off, mobile and desktop widths only. When the user asks for broader conditions—or after `exploratory-test` flags layout under accessibility settings—add targeted passes without repeating the full inventory:
+
+| Condition | What to watch |
+|---|---|
+| Large text / zoom | Wrapping, overflow, displaced buttons, skeleton mismatch |
+| RTL or long translated labels | Mirroring, chevron direction, truncated copy, numeric order |
+| Dark mode | Contrast on placeholders, borders and skeletons |
+| Reduced motion | Loading placeholders that still animate; shifts masked by motion |
+
+Record which optional passes ran; skip silently when the host cannot set a lever.
