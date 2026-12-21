@@ -1,14 +1,14 @@
 class Galicia < Formula
   desc "Concise engineering skills and project-local context for coding agents"
   homepage "https://github.com/mrlemoos/galicia"
-  url "https://github.com/mrlemoos/galicia/releases/download/v0.3.2/galicia-0.3.2.tar.gz"
-  sha256 "2301d7dff5e91d2395993a74713355469b9dd73361cb13bdbd2c580cd97d7290"
+  url "https://github.com/mrlemoos/galicia/releases/download/v0.5.0/galicia-0.5.0.tar.gz"
+  sha256 "a961e72b0839865f945593326335d9b10cfb0505a2485301b8a1c3ff764748ae"
   license "MIT"
 
   depends_on "node"
 
   def install
-    libexec.install "src", "templates", "package.json", "LICENSE", "NOTICE.md", "terse", "rubberduck", "spec", "breakdown", "find-rc", "unit-test", "behavioural-test", "e2e-test", "layout-shift", "exploratory-test", "commit"
+    libexec.install "src", "templates", "package.json", "LICENSE", "NOTICE.md", "terse", "memo", "rubberduck", "spec", "breakdown", "find-rc", "unit-test", "behavioural-test", "e2e-test", "layout-shift", "exploratory-test", "commit"
     bin.mkpath
     (bin/"galicia").write <<~SH
       #!/bin/sh
@@ -19,7 +19,7 @@ class Galicia < Formula
   end
 
   test do
-    assert_equal "0.3.2", shell_output("#{bin}/galicia --version").strip
+    assert_equal "0.5.0", shell_output("#{bin}/galicia --version").strip
     ENV["GALICIA_NO_UPDATE_CHECK"] = "1"
     project = testpath/"project"
     project.mkpath
