@@ -9,8 +9,8 @@
     {
       "name": "galicia",
       "source": "./plugins/galicia",
-      "description": "Ten concise engineering skills for specs, tickets, root causes, tests and small tested commits.",
-      "version": "0.3.2"
+      "description": "Eleven concise engineering skills for specs, tickets, root causes, tests, persona exploration and small tested commits.",
+      "version": "0.4.0"
     }
   ]
 }
