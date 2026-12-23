@@ -1,8 +1,8 @@
 class Galicia < Formula
   desc "Concise engineering skills and project-local context for coding agents"
   homepage "https://github.com/mrlemoos/galicia"
-  url "https://github.com/mrlemoos/galicia/releases/download/v0.5.0/galicia-0.5.0.tar.gz"
-  sha256 "a961e72b0839865f945593326335d9b10cfb0505a2485301b8a1c3ff764748ae"
+  url "https://github.com/mrlemoos/galicia/releases/download/v0.5.1/galicia-0.5.1.tar.gz"
+  sha256 "51e600bd37b0632c9929bd18fb9aa7a1d80e8d16626b280a48039703ab457ccd"
   license "MIT"
 
   depends_on "node"
@@ -19,7 +19,7 @@ class Galicia < Formula
   end
 
   test do
-    assert_equal "0.5.0", shell_output("#{bin}/galicia --version").strip
+    assert_equal "0.5.1", shell_output("#{bin}/galicia --version").strip
     ENV["GALICIA_NO_UPDATE_CHECK"] = "1"
     project = testpath/"project"
     project.mkpath
