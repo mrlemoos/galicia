@@ -1,6 +1,6 @@
 {
   "name": "galicia",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Twelve concise engineering skills: scope ideas, resolve decisions, write specs, split work into tickets, find root causes, write unit, behavioural and e2e tests, persona exploratory testing, fix layout shifts and land small tested commits. Local Markdown only.",
   "author": {
     "name": "Galicia contributors",

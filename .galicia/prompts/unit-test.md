@@ -21,3 +21,4 @@ Sphere: one function, class, or component; most isolated of three. Cross-layer d
 4. Run new tests alone; show invocation + result. Failure: decide whether test or code wrong, fix test only when test wrong. Rerun until green.
 5. Run project lint and type checks on test file; fix every error. Run full relevant suite; new tests must not break others.
 6. Repeat 4-5 after each edit. Report cases covered, cases skipped with reason, suspected bugs, commands run. Never claim passing without run output.
+7. Do not create unnecessary describes whereas the function can be described as written (e.g. "fn() updates internal state..." instead of "describe("fn", () => { test("...") }).
