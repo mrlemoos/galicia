@@ -61,8 +61,12 @@ test('context workflow reaches every target and protects edited workflow on upgr
   assert.match(guidance, /When prior project decisions matter, call galicia recall/);
   assert.match(workflow, /If recall is unavailable, incomplete or ambiguous/);
   assert.match(guidance, /Use terse file prose/);
+  assert.match(guidance, /Unit tests cannot contain if statements/);
   assert.match(workflow, /^## Retrieve$/m);
   assert.match(guidance, /Explicit context bootstrap: read \.galicia\/context-workflow\.md when requested/);
+  assert.match(await readFile(join(root, '.agents/skills/unit-test/SKILL.md'), 'utf8'), /Unit tests cannot contain if statements/);
+  assert.match(await readFile(join(root, '.claude/skills/unit-test/SKILL.md'), 'utf8'), /Unit tests cannot contain if statements/);
+  assert.match(await readFile(join(root, '.galicia/prompts/unit-test.md'), 'utf8'), /Unit tests cannot contain if statements/);
   assert.match(await readFile(join(root, 'CLAUDE.md'), 'utf8'), /@AGENTS.md/);
   for (const path of ['.agents/skills/spec/SKILL.md', '.claude/skills/spec/SKILL.md', '.galicia/prompts/spec.md']) {
     assert.match(await readFile(join(root, path), 'utf8'), /\.galicia\/context-workflow\.md/);

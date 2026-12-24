@@ -28,7 +28,7 @@ Use descriptive kebab-case directory and file names. Preserve recognised instruc
 
 ## Testing guidelines
 
-Use Node's built-in test runner. No coverage threshold established. Add a small test or assert-based self-check for non-trivial executable logic. Cover invalid input and failure handling where relevant. Document how contributors can run each check.
+Use Node's built-in test runner. No coverage threshold established. Add a small test or assert-based self-check for non-trivial executable logic. Cover invalid input and failure handling where relevant. Document how contributors can run each check. Unit tests cannot contain if statements.
 
 ## Commit and pull request guidelines
 
@@ -46,5 +46,5 @@ Read the relevant skill before changing it. Use the unslop skill when drafting p
 
 Read context.md first; load relevant domain context only. Decision lookup: follow Retrieve in .galicia/context-workflow.md. When prior project decisions matter, call galicia recall with the question before answering or editing. If unavailable or inconclusive, follow Retrieve. Use terse file prose. Preserve contracts, conditions, evidence and uncertainty. Domain terms: docs/Language.md. Decisions: docs/adr/. Specs/tickets: docs/specs/. Start new records from .galicia/templates/adr.md, spec.md, or ticket.md. Local Markdown only. No emojis. Preserve checks, exact contracts and uncertainty. Explicit context bootstrap: read .galicia/context-workflow.md when requested. When consequential choice settles, capture rationale/evidence in ADRs and link relevant context/specs; skip facts recoverable from code. Reversals preserve accepted rationale through successor ADRs linked both ways. Before consequential ADR work, recommend scoped small-model research/review; spawn only when authorised.
 
-Startup review fallback: run `node .galicia/check.ts` once per session if no startup hook ran. Metadata flags are review candidates; never delete without explicit user approval. Follow relevant specs to compare implementation when needed; age alone proves nothing. Grilling cadence: read .galicia/config.json, ask user if unset.
+Startup review fallback: run `node .galicia/check.ts` once per session if no startup hook ran. Metadata flags are review candidates; never delete without explicit user approval. Follow relevant specs to compare implementation when needed; age alone proves nothing. Grilling cadence: read .galicia/config.json, ask user if unset. Unit tests cannot contain if statements.
 <!-- galicia:end -->
